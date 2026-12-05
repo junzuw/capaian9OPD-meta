@@ -148,6 +148,47 @@
       background: #b91c1c;
     }
 
+    .btn-logout-pill {
+      background: linear-gradient(135deg, #fc8d05, #ea580c);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+      flex-shrink: 0;
+    }
+
+    .btn-logout-pill:hover {
+      background: linear-gradient(135deg, #f97316, #c2410c);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
+    }
+
+    .manual-employee-fields {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      animation: fadeSlideDown 0.18s ease-out;
+    }
+
+    .manual-employee-fields.open {
+      display: flex;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -1372,8 +1413,8 @@
     }
 
     .login-logo-sulsel {
-      width: 74px;
-      height: 78px;
+      width: 54px;
+      height: 58px;
       object-fit: contain;
       display: block;
       margin: 0 auto 8px auto;
@@ -1642,6 +1683,167 @@
         display: block !important;
       }
     }
+
+    /* ======================================================= */
+    /* TOMBOL INFO (?) & MODAL PANDUAN PENGGUNAAN              */
+    /* ======================================================= */
+    .header-action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-info-pill {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-info-pill:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.42);
+    }
+
+    .guide-modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+      border: 1px solid #dbeafe;
+      overflow: hidden;
+      animation: loginPopIn 0.22s ease-out;
+    }
+
+    .guide-modal-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-modal-header-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .guide-modal-header-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .guide-modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .guide-step-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .guide-step-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-step-badge {
+      background: #1e3a8a;
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .guide-step-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.2px;
+      color: #334155;
+      line-height: 1.52;
+    }
+
+    .guide-step-list li {
+      margin-bottom: 4px;
+    }
+
+    .guide-step-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-subdoc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      padding-left: 2px;
+    }
+
+    .guide-subdoc-pill {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .guide-modal-footer {
+      padding: 12px 18px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media print {
+      #guideModal {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -1664,7 +1866,7 @@
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-header">
-        <img src="logo-sulselQ.png" alt="Logo Provinsi Sulawesi Selatan" class="login-logo-sulsel" />
+        <img src="logo-sulsel.png" alt="Logo Provinsi Sulawesi Selatan" class="login-logo-sulsel" />
         <h3>Login Quitansiku 3in1</h3>
         <p>Bappelitbangda Provinsi Sulawesi Selatan</p>
       </div>
@@ -1725,9 +1927,12 @@
           <h1>Penyusun Dokumen Perjadin</h1>
           <div class="sub" id="activeBidangBadge">Bappelitbangda Prov. Sulsel</div>
         </div>
-        <button type="button" class="btn btn-light" id="btnLogoutApp" onclick="logoutToLoginScreen()"
-          title="Keluar / Logout ke Layar Login" style="padding:5px 9px;font-size:11px;flex-shrink:0;">🚪
-          Logout</button>
+        <div class="header-action-group">
+          <button type="button" class="btn-info-pill" id="btnInfoPanduan" onclick="openGuideModal()"
+            title="Panduan Penggunaan Aplikasi">❓ Info</button>
+          <button type="button" class="btn btn-logout-pill" id="btnLogoutApp" onclick="logoutToLoginScreen()"
+            title="Keluar / Logout ke Layar Login">🚪 Logout</button>
+        </div>
       </div>
 
       <div class="top-actions">
@@ -1761,66 +1966,72 @@
           <div class="assigned-box">
             <div class="assigned-header">
               <span id="assignedCountLabel">Pegawai Ditugaskan (0 orang)</span>
-              <button type="button" class="btn btn-light" style="padding:3px 7px;font-size:10.5px;"
-                onclick="addCurrentEmployeeToAssigned()">+ Masukkan</button>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button type="button" class="btn btn-light" id="btnToggleManualEmployee"
+                  style="padding:3px 8px;font-size:10.5px;"
+                  onclick="toggleManualEmployeeFields()"
+                  title="Tampilkan / Sembunyikan Isian Manual Pegawai &amp; SPT">✏️ Edit</button>
+                <button type="button" class="btn btn-light" style="padding:3px 7px;font-size:10.5px;"
+                  onclick="addCurrentEmployeeToAssigned()">+ Masukkan</button>
+              </div>
             </div>
             <div class="assigned-list" id="assignedEmployeesList"></div>
           </div>
 
-
-
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="inpNamaPenerima">Nama Pelaksana / Penerima</label>
-              <input type="text" id="inpNamaPenerima" placeholder="Nama lengkap pegawai"
-                oninput="handleManualPenerimaChange(this.value)" />
+          <div class="manual-employee-fields" id="manualEmployeeFieldsWrap">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="inpNamaPenerima">Nama Pelaksana / Penerima</label>
+                <input type="text" id="inpNamaPenerima" placeholder="Nama lengkap pegawai"
+                  oninput="handleManualPenerimaChange(this.value)" />
+              </div>
+              <div class="field">
+                <label for="inpNipPenerima">NIP Pelaksana</label>
+                <input type="text" id="inpNipPenerima" placeholder="19800101 200501 1 001"
+                  oninput="handleManualNipChange(this.value)" />
+              </div>
             </div>
+
             <div class="field">
-              <label for="inpNipPenerima">NIP Pelaksana</label>
-              <input type="text" id="inpNipPenerima" placeholder="19800101 200501 1 001"
-                oninput="handleManualNipChange(this.value)" />
+              <label for="inpJabatanPenerima">Jabatan Pelaksana (Pengeluaran Riil)</label>
+              <input type="text" id="inpJabatanPenerima"
+                placeholder="Contoh: Fungsional Perencana Ahli Madya Bappelitbangda Prov. Sulsel"
+                oninput="handleManualJabatanChange(this.value)" />
             </div>
-          </div>
 
-          <div class="field">
-            <label for="inpJabatanPenerima">Jabatan Pelaksana (Pengeluaran Riil)</label>
-            <input type="text" id="inpJabatanPenerima"
-              placeholder="Contoh: Fungsional Perencana Ahli Madya Bappelitbangda Prov. Sulsel"
-              oninput="handleManualJabatanChange(this.value)" />
-          </div>
-
-          <div class="field">
-            <label for="selJenisPerjadin">Jenis Perjalanan Dinas</label>
-            <select id="selJenisPerjadin" onchange="renderReceipt()">
-              <option value="Biaya Perjalanan Dinas Dalam Daerah" selected>Biaya Perjalanan Dinas Dalam Daerah</option>
-              <option value="Biaya Perjalanan Dinas Luar Daerah">Biaya Perjalanan Dinas Luar Daerah</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="inpDalamRangka">Dalam rangka</label>
-            <input type="text" id="inpDalamRangka" placeholder="Maksud perjalanan dinas" oninput="renderReceipt()" />
-          </div>
-
-          <div class="form-grid-2">
             <div class="field">
-              <label for="inpNomorSPT">Nomor SPPD / SPT</label>
-              <input type="text" id="inpNomorSPT" placeholder="090/..." oninput="renderReceipt()" />
+              <label for="selJenisPerjadin">Jenis Perjalanan Dinas</label>
+              <select id="selJenisPerjadin" onchange="renderReceipt()">
+                <option value="Biaya Perjalanan Dinas Dalam Daerah" selected>Biaya Perjalanan Dinas Dalam Daerah</option>
+                <option value="Biaya Perjalanan Dinas Luar Daerah">Biaya Perjalanan Dinas Luar Daerah</option>
+              </select>
             </div>
-            <div class="field">
-              <label for="inpTanggalSPT">Tanggal SPPD / SPT</label>
-              <input type="date" id="inpTanggalSPT" onchange="renderReceipt()" />
-            </div>
-          </div>
 
-          <div class="form-grid-2">
             <div class="field">
-              <label for="inpTglMulai">Tgl. Mulai</label>
-              <input type="date" id="inpTglMulai" onchange="onDateRangeChange()" />
+              <label for="inpDalamRangka">Dalam rangka</label>
+              <input type="text" id="inpDalamRangka" placeholder="Maksud perjalanan dinas" oninput="renderReceipt()" />
             </div>
-            <div class="field">
-              <label for="inpTglSelesai">Tgl. Selesai</label>
-              <input type="date" id="inpTglSelesai" onchange="onDateRangeChange()" />
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="inpNomorSPT">Nomor SPPD / SPT</label>
+                <input type="text" id="inpNomorSPT" placeholder="090/..." oninput="renderReceipt()" />
+              </div>
+              <div class="field">
+                <label for="inpTanggalSPT">Tanggal SPPD / SPT</label>
+                <input type="date" id="inpTanggalSPT" onchange="renderReceipt()" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="inpTglMulai">Tgl. Mulai</label>
+                <input type="date" id="inpTglMulai" onchange="onDateRangeChange()" />
+              </div>
+              <div class="field">
+                <label for="inpTglSelesai">Tgl. Selesai</label>
+                <input type="date" id="inpTglSelesai" onchange="onDateRangeChange()" />
+              </div>
             </div>
           </div>
         </div>
@@ -2123,6 +2334,75 @@
       <div class="modal-body" id="historyListContainer"></div>
     </div>
   </div>
+
+  <!-- MODAL PANDUAN PENGGUNAAN (INFO ?) -->
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target === this) closeGuideModal()">
+    <div class="guide-modal-card" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="guide-modal-header">
+        <div>
+          <div class="guide-modal-header-title" id="guideModalTitle">📘 Panduan Penggunaan Penyusun Otomatis Dokumen Perjadin (3-in-1)</div>
+          <div class="guide-modal-header-sub">Bappelitbangda Provinsi Sulawesi Selatan</div>
+        </div>
+        <button type="button" class="btn btn-light" style="padding:5px 10px;border-radius:999px;" onclick="closeGuideModal()">✕</button>
+      </div>
+      <div class="guide-modal-body">
+        <div class="guide-step-card">
+          <div class="guide-step-title">
+            <span class="guide-step-badge">1</span>
+            <span>Masuk ke Aplikasi (Login Bidang)</span>
+          </div>
+          <ul class="guide-step-list">
+            <li>Buka tautan aplikasi melalui peramban (Chrome/Safari) di HP atau laptop.</li>
+            <li>Pilih <strong>Bidang Anda</strong> pada halaman awal, lalu masukkan <strong>kata sandi/PIN</strong> yang telah ditentukan untuk masuk ke halaman kerja utama.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-title">
+            <span class="guide-step-badge">2</span>
+            <span>Unggah &amp; Pindai Surat Tugas (Otomatisasi OCR)</span>
+          </div>
+          <ul class="guide-step-list">
+            <li>Tekan tombol <strong>Unggah Surat Tugas (PDF / Foto)</strong> dan pilih berkas Surat Perintah Tugas (SPT) yang sudah ditandatangani.</li>
+            <li>Tunggu beberapa detik hingga sistem membaca teks secara otomatis (OCR). Nomor SPT, tanggal, tujuan perjalanan, serta nama-nama pelaksana akan langsung terisi ke dalam formulir.</li>
+            <li>Periksa kembali hasil pindaian pada kolom isian (klik <strong>✏️ Edit</strong> jika perlu) dan lakukan koreksi manual jika ada ejaan atau angka yang kurang tepat.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-title">
+            <span class="guide-step-badge">3</span>
+            <span>Lengkapi Data Anggaran &amp; Komponen Biaya</span>
+          </div>
+          <ul class="guide-step-list">
+            <li>Pastikan nama <strong>PPTK</strong> sesuai bidang masing-masing (otomatis terisi saat login bidang) dan pilih <strong>Sub Kegiatan</strong>.</li>
+            <li>Masukkan rincian biaya perjalanan dinas sesuai bukti yang sah, seperti uang harian, biaya transportasi (BBM/tiket), biaya penginapan/hotel, serta komponen <strong>Pengeluaran Riil</strong> (seperti taksi/transport lokal tanpa kuitansi resmi).</li>
+            <li>Sistem akan menghitung total nominal serta <em>terbilang</em> secara otomatis.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-title">
+            <span class="guide-step-badge">4</span>
+            <span>Pratinjau &amp; Unduh Dokumen 3-in-1</span>
+          </div>
+          <ul class="guide-step-list">
+            <li>Periksa tampilan dokumen pada panel pratinjau (atau tombol <strong>📄 Lihat Dokumen Full</strong> di HP) untuk memastikan tata letak, tanda tangan, dan nominal sudah sesuai.</li>
+            <li>Tekan tombol <strong>🖨️ Cetak</strong> untuk mencetak atau menyimpan tiga dokumen sekaligus dalam satu berkas PDF rapi:</li>
+          </ul>
+          <div class="guide-subdoc-pills">
+            <span class="guide-subdoc-pill">1. Kuitansi Pembayaran</span>
+            <span class="guide-subdoc-pill">2. Rincian Biaya Perjalanan Dinas</span>
+            <span class="guide-subdoc-pill">3. Daftar Pengeluaran Riil</span>
+          </div>
+        </div>
+      </div>
+      <div class="guide-modal-footer">
+        <button type="button" class="btn btn-primary" style="border-radius:999px;padding:8px 20px;" onclick="closeGuideModal()">Mengerti &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const APPSCRIPT_URL_INJECTED = "https://script.google.com/macros/s/AKfycbzu0l6XfD2YmFmuiGJ_vWVDFLGbMWIRwSRYAO51h7RvCKb4wsOiN0rjEEHWavzt4HPR/exec";
 
@@ -2193,7 +2473,7 @@
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    const DEFAULT_LOGO_IMG_SRC = "logo-sulselQ.png";
+    const DEFAULT_LOGO_IMG_SRC = "logo-sulsel.png";
 
     const DEFAULT_PEJABAT = {
       namaPA: "Irawan Dermayasamin Ibrahim, S.T., M.Si.",
@@ -2391,6 +2671,21 @@
     function toggleRawSptText() {
       const box = document.getElementById("sptRawPreview");
       box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleManualEmployeeFields(forceOpen) {
+      const wrap = document.getElementById("manualEmployeeFieldsWrap");
+      const btn = document.getElementById("btnToggleManualEmployee");
+      if (!wrap) return;
+      const isOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : !wrap.classList.contains("open");
+      wrap.classList.toggle("open", isOpen);
+      if (btn) {
+        btn.innerHTML = isOpen ? "🔼 Tutup" : "✏️ Edit";
+        btn.classList.toggle("btn-primary", isOpen);
+        btn.classList.toggle("btn-light", !isOpen);
+      }
     }
 
     function fixSingleCharSplit(text) {
@@ -3040,6 +3335,7 @@
       if (updatedFields.length > 0) {
         setSptStatus(`Terdeteksi otomatis: ${updatedFields.join(", ")}. Isi nominal pada Pengeluaran Riil untuk menyinkronkan ke Rincian Biaya & Kuitansi.`);
       } else {
+        toggleManualEmployeeFields(true);
         setSptStatus("Teks terbaca, silakan cek/isi manual kolom di bawah.", true);
       }
     }
@@ -3119,7 +3415,12 @@
       let chosenJabatan = document.getElementById("inpJabatanPenerima").value.trim();
       let chosenRek = document.getElementById("inpNoRekPenerima").value.trim();
 
-      if (!chosenName) return;
+      if (!chosenName) {
+        toggleManualEmployeeFields(true);
+        const inpNama = document.getElementById("inpNamaPenerima");
+        if (inpNama) inpNama.focus();
+        return;
+      }
 
       const existingIdx = assignedPeople.findIndex(
         (p) => normalizeNameKey(p.name) === normalizeNameKey(chosenName)
@@ -4587,6 +4888,24 @@
       }
       document.getElementById("historyModal").classList.add("open");
     }
+
+
+    function openGuideModal() {
+      const modal = document.getElementById("guideModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById("guideModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeGuideModal();
+        closeHistoryModal();
+      }
+    });
 
     function closeHistoryModal() {
       document.getElementById("historyModal").classList.remove("open");
