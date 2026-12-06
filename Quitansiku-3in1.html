@@ -1765,7 +1765,7 @@
     .guide-step-card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid #1e3a8a;
+      border-top: 4px solid #1e3a8a;
       border-radius: 14px;
       padding: 12px 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -1871,8 +1871,44 @@
       box-shadow: 0 5px 14px rgba(37, 99, 235, 0.38);
     }
 
+    #infografisModal.modal-backdrop {
+      z-index: 10006;
+    }
+
+    .infografis-modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+      border: 1px solid #dbeafe;
+      overflow: hidden;
+      animation: loginPopIn 0.22s ease-out;
+    }
+
+    .infografis-modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .infografis-modal-body img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+
     @media print {
-      #guideModal {
+      #guideModal,
+      #infografisModal {
         display: none !important;
       }
     }
@@ -1898,7 +1934,7 @@
   <!-- INJECTED: Login Screen -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
-      <button type="button" class="btn-login-info" onclick="openGuideModal()" title="Panduan Penggunaan Aplikasi">❓ Info</button>
+      <button type="button" class="btn-login-info" onclick="openInfografisModal()" title="Lihat Infografis Aplikasi">Infografis</button>
       <div class="login-header">
         <img src="logo-sulselQ.png" alt="Logo Provinsi Sulawesi Selatan" class="login-logo-sulsel" />
         <h3>Login Quitansiku 3in1</h3>
@@ -1914,10 +1950,10 @@
           </div>
         </div>
         <div class="login-field">
-          <label for="loginBidang">Nama Bidang / Unit Kerja</label>
+          <label for="loginBidang">Nama Bidang</label>
           <div class="login-input-wrap">
             <select id="loginBidang" required>
-              <option value="">-- Pilih Bidang / Unit Kerja --</option>
+              <option value="">-- Pilih Bidang --</option>
               <option value="Sekretariat">Sekretariat</option>
               <option value="Bidang Perencanaan, Pengendalian dan Evaluasi Pembangunan Daerah">Bidang Perencanaan,
                 Pengendalian dan Evaluasi Pembangunan Daerah</option>
@@ -1938,17 +1974,9 @@
               title="Tampilkan/Sembunyikan Password">👁️</button>
           </div>
         </div>
-        <div class="login-options">
-          <label>
-            <input type="checkbox" id="rememberLoginCheck" checked />
-            <span>Ingat sesi masuk</span>
-          </label>
-          <a href="javascript:void(0)" onclick="fillDemoLogin()"
-            style="color:#1e3a8a;font-weight:600;text-decoration:none;">Isi Sandi Default</a>
-        </div>
         <div style="text-align:center;margin-top:-2px;">
           <a href="javascript:void(0)" onclick="openGuideModal()"
-            style="display:inline-flex;align-items:center;gap:5px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:700;text-decoration:none;">📘 Panduan Aplikasi</a>
+            style="display:inline-flex;align-items:center;gap:5px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:700;text-decoration:none;">📘 Panduan Penggunaan Aplikasi</a>
         </div>
         <button type="submit" class="btn-login-submit">Masuk ke Aplikasi ➔</button>
       </form>
@@ -2437,6 +2465,25 @@
       </div>
       <div class="guide-modal-footer">
         <button type="button" class="btn btn-primary" style="border-radius:999px;padding:8px 20px;" onclick="closeGuideModal()">Mengerti &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFOGRAFIS -->
+  <div class="modal-backdrop" id="infografisModal" onclick="if(event.target === this) closeInfografisModal()">
+    <div class="infografis-modal-card" role="dialog" aria-modal="true" aria-labelledby="infografisModalTitle">
+      <div class="guide-modal-header">
+        <div>
+          <div class="guide-modal-header-title" id="infografisModalTitle">📊 Infografis Quitansiku 3-in-1</div>
+          <div class="guide-modal-header-sub">Bappelitbangda Provinsi Sulawesi Selatan</div>
+        </div>
+        <button type="button" class="btn btn-light" style="padding:5px 10px;border-radius:999px;" onclick="closeInfografisModal()">✕</button>
+      </div>
+      <div class="infografis-modal-body">
+        <img src="https://binfraswilzulsel.my.id/infografis-quitansiku.webp" alt="Infografis Quitansiku 3-in-1 Bappelitbangda Prov. Sulsel" />
+      </div>
+      <div class="guide-modal-footer">
+        <button type="button" class="btn btn-primary" style="border-radius:999px;padding:8px 20px;" onclick="closeInfografisModal()">Tutup</button>
       </div>
     </div>
   </div>
@@ -4138,6 +4185,9 @@
         restorePrintModeAfterPrint = null;
         setPrintMode(prev, true);
       }
+      if (typeof performLogoutImmediate === "function") {
+        performLogoutImmediate();
+      }
     });
 
     function updatePaperSize(size) {
@@ -4938,9 +4988,20 @@
       if (modal) modal.classList.remove("open");
     }
 
+    function openInfografisModal() {
+      const modal = document.getElementById("infografisModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeInfografisModal() {
+      const modal = document.getElementById("infografisModal");
+      if (modal) modal.classList.remove("open");
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeGuideModal();
+        closeInfografisModal();
         closeHistoryModal();
       }
     });
@@ -5169,7 +5230,6 @@
       const rawName = (document.getElementById('loginUsername').value || "").trim();
       const bidangVal = (document.getElementById('loginBidang').value || "").trim();
       const passVal = (document.getElementById('loginPassword').value || "").trim();
-      const remember = document.getElementById('rememberLoginCheck').checked;
       const errorBox = document.getElementById('loginErrorBox');
 
       if (!rawName || !bidangVal || !SHARED_ACCESS_PASSWORDS.includes(passVal)) {
@@ -5180,16 +5240,8 @@
       errorBox.style.display = 'none';
       localStorage.removeItem(LOGIN_SESSION_KEY);
       localStorage.removeItem(LOGIN_BIDANG_KEY);
-      sessionStorage.removeItem(LOGIN_SESSION_KEY);
-      sessionStorage.removeItem(LOGIN_BIDANG_KEY);
-
-      if (remember) {
-        localStorage.setItem(LOGIN_SESSION_KEY, rawName);
-        localStorage.setItem(LOGIN_BIDANG_KEY, bidangVal);
-      } else {
-        sessionStorage.setItem(LOGIN_SESSION_KEY, rawName);
-        sessionStorage.setItem(LOGIN_BIDANG_KEY, bidangVal);
-      }
+      sessionStorage.setItem(LOGIN_SESSION_KEY, rawName);
+      sessionStorage.setItem(LOGIN_BIDANG_KEY, bidangVal);
       logUserLoginToSheet(rawName, bidangVal);
       if (typeof applyDefaultPptkToInputs === "function") {
         applyDefaultPptkToInputs(true, bidangVal);
@@ -5203,33 +5255,30 @@
       passInp.type = passInp.type === 'password' ? 'text' : 'password';
     }
 
-    function fillDemoLogin() {
-      const userInp = document.getElementById('loginUsername');
-      if (userInp && !userInp.value.trim()) {
-        userInp.value = 'Admin Perjadin';
-      }
-      const bidangSel = document.getElementById('loginBidang');
-      if (bidangSel && !bidangSel.value) {
-        bidangSel.value = 'Bidang Infrastruktur dan Kewilayahan';
-      }
-      document.getElementById('loginPassword').value = '1234';
-      document.getElementById('loginErrorBox').style.display = 'none';
-    }
-
-    function logoutToLoginScreen() {
-      if (!confirm("Logout dan kembali ke layar login?")) return;
+    function performLogoutImmediate() {
       localStorage.removeItem(LOGIN_SESSION_KEY);
       localStorage.removeItem(LOGIN_BIDANG_KEY);
       sessionStorage.removeItem(LOGIN_SESSION_KEY);
       sessionStorage.removeItem(LOGIN_BIDANG_KEY);
+      document.body.classList.remove("mobile-preview-mode");
+      if (typeof updateMobileToggleButtonLabel === "function") {
+        updateMobileToggleButtonLabel();
+      }
       const appContainer = document.getElementById('appContainer') || document.querySelector('.app-container');
       const loginEl = document.getElementById('loginScreen');
       if (appContainer) appContainer.style.display = 'none';
       if (loginEl) {
-        document.getElementById('loginPassword').value = '';
-        document.getElementById('loginErrorBox').style.display = 'none';
+        const passEl = document.getElementById('loginPassword');
+        const errEl = document.getElementById('loginErrorBox');
+        if (passEl) passEl.value = '';
+        if (errEl) errEl.style.display = 'none';
         loginEl.style.display = 'flex';
       }
+    }
+
+    function logoutToLoginScreen() {
+      if (!confirm("Logout dan kembali ke layar login?")) return;
+      performLogoutImmediate();
     }
   </script>
 
