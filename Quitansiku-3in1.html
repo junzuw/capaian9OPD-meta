@@ -2443,7 +2443,7 @@
           <ul class="guide-step-list">
             <li>Pastikan nama <strong>PPTK</strong> sesuai bidang masing-masing (otomatis terisi saat login bidang) dan pilih <strong>Sub Kegiatan</strong>.</li>
             <li>Isi komponen pada kartu <strong>1. Rincian Biaya Perjalanan Dinas</strong> dan/atau <strong>2. Daftar Pengeluaran Riil</strong> (uang harian, transportasi, penginapan, dll.).</li>
-            <li>Aktifkan centang <strong>Potongan 30%</strong> jika diperlukan pada baris komponen biaya. Jika dicentang, angka riil tetap tampil pada kolom perincian biaya, kolom <strong>JUMLAH</strong> otomatis terhitung <strong>30%</strong>, dan teks <strong>"30%"</strong> muncul di kolom <strong>rincian.</strong> dokumen Rincian Biaya.</li>
+            <li>Aktifkan centang <strong>Potongan 30%</strong> jika diperlukan pada baris komponen biaya. Jika dicentang, angka riil tetap tampil pada kolom perincian biaya, kolom <strong>JUMLAH</strong> otomatis terhitung <strong>30%</strong>, dan keterangan <strong>"x 30%"</strong> otomatis ditampilkan di dalam kolom rincian biaya pada dokumen Rincian Biaya Perjalanan Dinas dan Daftar Pengeluaran Riil.</li>
             <li>Sistem akan menghitung total nominal serta <em>terbilang</em> secara otomatis ke dalam Kuitansi.</li>
           </ul>
         </div>
@@ -4305,6 +4305,7 @@
       const rowsHtml = personRiilItems
         .map((item, idx) => {
           const qty = Number(item.qty) || 0;
+          const pot30 = isItemPot30(item);
           const tarif = Math.max(0, Number(item.tarif) || 0);
           const amount = calcRowAmount(item);
           const formulaHtml =
@@ -4312,9 +4313,17 @@
               ? `<div class="rb-formula">
                    <span>Rp &nbsp;&nbsp;${formatRibuan(tarif)}</span>
                    <span>x</span>
-                   <span>${qty} ${escapeHtml(item.satuan || "hari")}</span>
+                   <span>${qty} ${escapeHtml(item.satuan || "hari")}</span>${pot30 ? `
+                   <span>x</span>
+                   <span>30%</span>` : ""}
                  </div>`
-              : "";
+              : (pot30 && tarif > 0
+                  ? `<div class="rb-formula">
+                       <span>Rp &nbsp;&nbsp;${formatRibuan(tarif)}</span>
+                       <span>x</span>
+                       <span>30%</span>
+                     </div>`
+                  : "");
 
           return `
             <tr>
@@ -4437,15 +4446,23 @@
           const tarif = Math.max(0, Number(item.tarif) || 0);
           const amount = calcRowAmount(item);
           const manualKet = String(item.ket || "").replace(/^30%\s*(?:\((.*)\))?$/i, "$1").trim();
-          const ketDisplay = pot30 ? (manualKet ? `30% (${manualKet})` : "30%") : manualKet;
+          const ketDisplay = manualKet;
           const formulaHtml =
             qty > 0 && tarif > 0
               ? `<div class="rb-formula">
                    <span>${qty} &nbsp;${escapeHtml(item.satuan || "hari")}</span>
                    <span>x</span>
-                   <span>Rp &nbsp;&nbsp;${formatRibuan(tarif)}</span>
+                   <span>Rp &nbsp;&nbsp;${formatRibuan(tarif)}</span>${pot30 ? `
+                   <span>x</span>
+                   <span>30%</span>` : ""}
                  </div>`
-              : "";
+              : (pot30 && tarif > 0
+                  ? `<div class="rb-formula">
+                       <span>Rp &nbsp;&nbsp;${formatRibuan(tarif)}</span>
+                       <span>x</span>
+                       <span>30%</span>
+                     </div>`
+                  : "");
 
           return `
             <tr>
@@ -4462,7 +4479,7 @@
                   <span>${amount > 0 ? formatRibuan(amount) : "-"}</span>
                 </div>
               </td>
-              <td style="width:74px;text-align:center;font-weight:${pot30 ? "700" : "400"};">${escapeHtml(ketDisplay)}</td>
+              <td style="width:74px;text-align:center;">${escapeHtml(ketDisplay)}</td>
             </tr>
           `;
         })
@@ -4583,20 +4600,14 @@
       `;
     }
 
-    // Rincian Kuitansi diambil langsung dari Rincian Biaya (tanpa menambah item Riil terpisah agar tidak dobel)
+    // Rincian Kuitansi diambil langsung dari Rincian Biaya (tanpa uraian perkalian dalam kurung)
     function buildCombinedRincianForKuitansi(personRbItems) {
       return (personRbItems || []).map((rbItem, idx) => {
         const amt = calcRowAmount(rbItem);
-        const qty = Number(rbItem.qty) || 0;
-        const tarif = Math.max(0, Number(rbItem.tarif) || 0);
-        const baseLabel = rbItem.uraian || `Item ${idx + 1}`;
-        const label =
-          qty > 0 && tarif > 0
-            ? `${baseLabel} (${qty} ${rbItem.satuan || "hari"} × Rp ${formatRibuan(tarif)})`
-            : baseLabel;
+        const baseLabel = String(rbItem.uraian || `Item ${idx + 1}`).trim();
 
         return {
-          uraian: label,
+          uraian: baseLabel,
           nominal: amt
         };
       });
@@ -4732,6 +4743,7 @@
                 <div style="margin-top: 8px;">Penerima,</div>
                 <div class="sig-space"></div>
                 <div class="sig-name">${escapeHtml(personData.name)}</div>
+                <div class="sig-nip">${personData.nip ? "NIP. " + escapeHtml(personData.nip) : ""}</div>
               </div>
             </div>
 
