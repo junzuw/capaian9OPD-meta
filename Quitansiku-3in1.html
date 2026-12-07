@@ -2443,7 +2443,7 @@
           <ul class="guide-step-list">
             <li>Pastikan nama <strong>PPTK</strong> sesuai bidang masing-masing (otomatis terisi saat login bidang) dan pilih <strong>Sub Kegiatan</strong>.</li>
             <li>Isi komponen pada kartu <strong>1. Rincian Biaya Perjalanan Dinas</strong> dan/atau <strong>2. Daftar Pengeluaran Riil</strong> (uang harian, transportasi, penginapan, dll.).</li>
-            <li>Aktifkan centang <strong>Potongan 30%</strong> (otomatis aktif pada komponen <em>Uang Penginapan</em> atau dapat dicentang manual pada baris lain). Jika dicentang, tarif otomatis dihitung <strong>30%</strong> pada Rincian Biaya dan Pengeluaran Riil, serta teks <strong>"30%"</strong> otomatis muncul di kolom <strong>KET.</strong> dokumen Rincian Biaya.</li>
+            <li>Aktifkan centang <strong>Potongan 30%</strong> jika diperlukan pada baris komponen biaya. Jika dicentang, angka riil tetap tampil pada kolom perincian biaya, kolom <strong>JUMLAH</strong> otomatis terhitung <strong>30%</strong>, dan teks <strong>"30%"</strong> muncul di kolom <strong>KET.</strong> dokumen Rincian Biaya.</li>
             <li>Sistem akan menghitung total nominal serta <em>terbilang</em> secara otomatis ke dalam Kuitansi.</li>
           </ul>
         </div>
@@ -2628,13 +2628,13 @@
 
     const DEFAULT_RIIL_ITEMS = [
       {uraian: "UANG HARIAN", qty: 0, satuan: "hari", tarif: 0, pot30: false},
-      {uraian: "UANG PENGINAPAN", qty: 0, satuan: "hari", tarif: 0, pot30: true},
+      {uraian: "UANG PENGINAPAN", qty: 0, satuan: "hari", tarif: 0, pot30: false},
       {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0, pot30: false}
     ];
 
     const DEFAULT_RINCIAN_BIAYA = [
       {uraian: "Uang Harian", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""},
-      {uraian: "Uang Penginapan", qty: 0, satuan: "hari", tarif: 0, pot30: true, ket: "30%"},
+      {uraian: "Uang Penginapan", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""},
       {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""}
     ];
 
@@ -2732,8 +2732,7 @@
 
     function isItemPot30(item) {
       if (!item) return false;
-      if (typeof item.pot30 === "boolean") return item.pot30;
-      return isPenginapanItem(item.uraian);
+      return Boolean(item.pot30);
     }
 
     function getEffectiveTarif(item) {
@@ -4086,9 +4085,6 @@
         riilItems[idx].pot30 = Boolean(val);
       } else {
         riilItems[idx][field] = val;
-        if (field === "uraian" && typeof riilItems[idx].pot30 !== "boolean") {
-          riilItems[idx].pot30 = isPenginapanItem(val);
-        }
       }
       syncRiilToRincianBiaya();
       saveCurrentPersonEdits();
@@ -4175,9 +4171,6 @@
           : cleanVal;
       } else {
         rbItems[idx][field] = val;
-        if (field === "uraian" && typeof rbItems[idx].pot30 !== "boolean") {
-          rbItems[idx].pot30 = isPenginapanItem(val);
-        }
       }
       syncRincianBiayaToRiil();
       saveCurrentPersonEdits();
@@ -4312,7 +4305,7 @@
       const rowsHtml = personRiilItems
         .map((item, idx) => {
           const qty = Number(item.qty) || 0;
-          const tarif = getEffectiveTarif(item);
+          const tarif = Math.max(0, Number(item.tarif) || 0);
           const amount = calcRowAmount(item);
           const formulaHtml =
             qty > 0 && tarif > 0
@@ -4441,7 +4434,7 @@
         .map((item, idx) => {
           const qty = Number(item.qty) || 0;
           const pot30 = isItemPot30(item);
-          const tarif = getEffectiveTarif(item);
+          const tarif = Math.max(0, Number(item.tarif) || 0);
           const amount = calcRowAmount(item);
           const manualKet = String(item.ket || "").replace(/^30%\s*(?:\((.*)\))?$/i, "$1").trim();
           const ketDisplay = pot30 ? (manualKet ? `30% (${manualKet})` : "30%") : manualKet;
@@ -4595,7 +4588,7 @@
       return (personRbItems || []).map((rbItem, idx) => {
         const amt = calcRowAmount(rbItem);
         const qty = Number(rbItem.qty) || 0;
-        const tarif = getEffectiveTarif(rbItem);
+        const tarif = Math.max(0, Number(rbItem.tarif) || 0);
         const baseLabel = rbItem.uraian || `Item ${idx + 1}`;
         const label =
           qty > 0 && tarif > 0
