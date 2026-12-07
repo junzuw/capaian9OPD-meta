@@ -11,7 +11,7 @@
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Quitansiku 3in1 — Bappelitbangda Prov. Sulsel" />
   <meta property="og:title" content="Quitansiku 3in1 | Penyusun Dokumen Perjadin" />
-  <meta property="og:description" content="Aplikasi penyusun otomatis Daftar Pengeluaran Riil, Rincian Biaya Perjalanan Dinas, dan Kuitansi Bappelitbangda Prov. Sulsel yang responsif di HP maupun desktop." />
+  <meta property="og:description" content="Aplikasi penyusun otomatis Rincian Biaya Perjalanan Dinas, Daftar Pengeluaran Riil, dan Kuitansi Bappelitbangda Prov. Sulsel yang responsif di HP maupun desktop." />
   <meta property="og:url" content="https://binfraswilzulsel.my.id/Quitansiku-3in1.html" />
   <meta property="og:image" content="https://binfraswilzulsel.my.id/thumbnail-quitansiku.webp" />
   <meta property="og:image:secure_url" content="https://binfraswilzulsel.my.id/thumbnail-quitansiku.webp" />
@@ -2103,25 +2103,10 @@
         </div>
       </div>
 
-      <!-- 2. DAFTAR PENGELUARAN RIIL -->
+      <!-- 2. RINCIAN BIAYA PERJALANAN DINAS -->
       <div class="card">
         <div class="card-header">
-          <span>2. Daftar Pengeluaran Riil</span>
-          <button type="button" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;"
-            onclick="addRiilRow()">+ Baris</button>
-        </div>
-        <div class="card-body">
-          <div id="riilEditorList" style="display:flex;flex-direction:column;gap:6px;"></div>
-          <div class="badge-info" id="riilSummaryBox">
-            Total Pengeluaran Riil: <strong>Rp 0</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. RINCIAN BIAYA PERJALANAN DINAS -->
-      <div class="card">
-        <div class="card-header">
-          <span>3. Rincian Biaya Perjalanan Dinas</span>
+          <span>2. Rincian Biaya Perjalanan Dinas</span>
           <button type="button" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;"
             onclick="addRincianBiayaRow()">+ Baris</button>
         </div>
@@ -2129,6 +2114,21 @@
           <div id="rbEditorList" style="display:flex;flex-direction:column;gap:6px;"></div>
           <div class="badge-info" id="rbSummaryBox">
             Total Rincian Biaya: <strong>Rp 0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. DAFTAR PENGELUARAN RIIL -->
+      <div class="card">
+        <div class="card-header">
+          <span>3. Daftar Pengeluaran Riil</span>
+          <button type="button" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;"
+            onclick="addRiilRow()">+ Baris</button>
+        </div>
+        <div class="card-body">
+          <div id="riilEditorList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="badge-info" id="riilSummaryBox">
+            Total Pengeluaran Riil: <strong>Rp 0</strong>
           </div>
         </div>
       </div>
@@ -2345,10 +2345,10 @@
     <!-- PANEL KANAN: PRATINJAU DOKUMEN -->
     <main class="preview-panel">
       <div class="doc-flow-bar" role="tablist">
-        <button type="button" class="doc-tab active" data-doc="riil" onclick="setActiveDocView('riil')">1. Pengeluaran
-          Riil</button>
-        <button type="button" class="doc-tab" data-doc="rincian" onclick="setActiveDocView('rincian')">2. Rincian
+        <button type="button" class="doc-tab active" data-doc="rincian" onclick="setActiveDocView('rincian')">1. Rincian
           Biaya</button>
+        <button type="button" class="doc-tab" data-doc="riil" onclick="setActiveDocView('riil')">2. Pengeluaran
+          Riil</button>
         <button type="button" class="doc-tab" data-doc="kuitansi" onclick="setActiveDocView('kuitansi')">3. Kuitansi
           (Rekap)</button>
         <button type="button" class="doc-tab" data-doc="bundle" onclick="setActiveDocView('bundle')">📑 Semua (3
@@ -2438,12 +2438,13 @@
         <div class="guide-step-card">
           <div class="guide-step-title">
             <span class="guide-step-badge">3</span>
-            <span>Lengkapi Data Anggaran &amp; Komponen Biaya</span>
+            <span>Lengkapi Rincian Biaya, Pengeluaran Riil &amp; Potongan 30%</span>
           </div>
           <ul class="guide-step-list">
             <li>Pastikan nama <strong>PPTK</strong> sesuai bidang masing-masing (otomatis terisi saat login bidang) dan pilih <strong>Sub Kegiatan</strong>.</li>
-            <li>Masukkan rincian biaya perjalanan dinas sesuai bukti yang sah, seperti uang harian, biaya transportasi (BBM/tiket), biaya penginapan/hotel, serta komponen <strong>Pengeluaran Riil</strong> (seperti taksi/transport lokal tanpa kuitansi resmi).</li>
-            <li>Sistem akan menghitung total nominal serta <em>terbilang</em> secara otomatis.</li>
+            <li>Isi komponen pada kartu <strong>1. Rincian Biaya Perjalanan Dinas</strong> dan/atau <strong>2. Daftar Pengeluaran Riil</strong> (uang harian, transportasi, penginapan, dll.).</li>
+            <li>Aktifkan centang <strong>Potongan 30%</strong> (otomatis aktif pada komponen <em>Uang Penginapan</em> atau dapat dicentang manual pada baris lain). Jika dicentang, tarif otomatis dihitung <strong>30%</strong> pada Rincian Biaya dan Pengeluaran Riil, serta teks <strong>"30%"</strong> otomatis muncul di kolom <strong>KET.</strong> dokumen Rincian Biaya.</li>
+            <li>Sistem akan menghitung total nominal serta <em>terbilang</em> secara otomatis ke dalam Kuitansi.</li>
           </ul>
         </div>
 
@@ -2453,13 +2454,13 @@
             <span>Pratinjau &amp; Unduh Dokumen 3-in-1</span>
           </div>
           <ul class="guide-step-list">
-            <li>Periksa tampilan dokumen pada panel pratinjau (atau tombol <strong>📄 Lihat Dokumen Full</strong> di HP) untuk memastikan tata letak, tanda tangan, dan nominal sudah sesuai.</li>
-            <li>Tekan tombol <strong>🖨️ Cetak</strong> untuk mencetak atau menyimpan tiga dokumen sekaligus dalam satu berkas PDF rapi:</li>
+            <li>Periksa tampilan dokumen pada panel pratinjau sesuai urutan terbaru (atau tombol <strong>📄 Lihat Dokumen Full</strong> di HP) untuk memastikan tata letak, tanda tangan, dan nominal sudah sesuai.</li>
+            <li>Tekan tombol <strong>🖨️ Cetak</strong> untuk mencetak atau menyimpan tiga dokumen sekaligus dalam satu berkas PDF rapi dengan urutan:</li>
           </ul>
           <div class="guide-subdoc-pills">
-            <span class="guide-subdoc-pill">1. Kuitansi Pembayaran</span>
-            <span class="guide-subdoc-pill">2. Rincian Biaya Perjalanan Dinas</span>
-            <span class="guide-subdoc-pill">3. Daftar Pengeluaran Riil</span>
+            <span class="guide-subdoc-pill">1. Rincian Biaya Perjalanan Dinas</span>
+            <span class="guide-subdoc-pill">2. Daftar Pengeluaran Riil</span>
+            <span class="guide-subdoc-pill">3. Kuitansi Pembayaran</span>
           </div>
         </div>
       </div>
@@ -2626,15 +2627,15 @@
     }
 
     const DEFAULT_RIIL_ITEMS = [
-      {uraian: "UANG HARIAN", qty: 0, satuan: "hari", tarif: 0},
-      {uraian: "UANG PENGINAPAN", qty: 0, satuan: "hari", tarif: 0},
-      {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0}
+      {uraian: "UANG HARIAN", qty: 0, satuan: "hari", tarif: 0, pot30: false},
+      {uraian: "UANG PENGINAPAN", qty: 0, satuan: "hari", tarif: 0, pot30: true},
+      {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0, pot30: false}
     ];
 
     const DEFAULT_RINCIAN_BIAYA = [
-      {uraian: "Uang Harian", qty: 0, satuan: "hari", tarif: 0, ket: ""},
-      {uraian: "Uang Penginapan", qty: 0, satuan: "hari", tarif: 0, ket: ""},
-      {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0, ket: ""}
+      {uraian: "Uang Harian", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""},
+      {uraian: "Uang Penginapan", qty: 0, satuan: "hari", tarif: 0, pot30: true, ket: "30%"},
+      {uraian: "Uang Transport", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""}
     ];
 
     let riilItems = JSON.parse(JSON.stringify(DEFAULT_RIIL_ITEMS));
@@ -2676,7 +2677,7 @@
 
     let assignedPeople = [];
     let activePersonIdx = 0;
-    let activeDocView = "riil";
+    let activeDocView = "rincian";
     let printMode = "active";
     let restorePrintModeAfterPrint = null;
 
@@ -2729,10 +2730,21 @@
       return "";
     }
 
+    function isItemPot30(item) {
+      if (!item) return false;
+      if (typeof item.pot30 === "boolean") return item.pot30;
+      return isPenginapanItem(item.uraian);
+    }
+
+    function getEffectiveTarif(item) {
+      const t = Math.max(0, Number(item && item.tarif) || 0);
+      return isItemPot30(item) ? Math.round(t * 0.3) : t;
+    }
+
     function calcRowAmount(item) {
       const q = Number(item.qty) || 0;
-      const t = Number(item.tarif) || 0;
-      return q > 0 ? q * t : t;
+      const effectiveT = getEffectiveTarif(item);
+      return q > 0 ? q * effectiveT : effectiveT;
     }
 
     function calcListTotal(list) {
@@ -3418,7 +3430,7 @@
       renderReceipt();
 
       if (updatedFields.length > 0) {
-        setSptStatus(`Terdeteksi otomatis: ${updatedFields.join(", ")}. Isi nominal pada Pengeluaran Riil untuk menyinkronkan ke Rincian Biaya & Kuitansi.`);
+        setSptStatus(`Terdeteksi otomatis: ${updatedFields.join(", ")}. Isi nominal pada Rincian Biaya atau Pengeluaran Riil (tersinkron otomatis ke Kuitansi).`);
       } else {
         toggleManualEmployeeFields(true);
         setSptStatus("Teks terbaca, silakan cek/isi manual kolom di bawah.", true);
@@ -3853,12 +3865,12 @@
       const tglSelesai = document.getElementById("inpTglSelesai").value;
       if (tglMulai && tglSelesai) {
         const lama = hitungLamaHari(tglMulai, tglSelesai);
-        riilItems.forEach((item) => {
+        rbItems.forEach((item) => {
           if (item.satuan && item.satuan.toLowerCase() === "hari") {
             item.qty = lama;
           }
         });
-        syncRiilToRincianBiaya();
+        syncRincianBiayaToRiil();
         saveCurrentPersonEdits();
         if (Array.isArray(assignedPeople)) {
           assignedPeople.forEach((person, idx) => {
@@ -4000,28 +4012,47 @@
         const prev = rbItems[idx] || {};
         const qty = Math.max(0, Number(item.qty) || 0);
         const tarifAsli = Math.max(0, Number(item.tarif) || 0);
-        const tarifRincian = isPenginapanItem(item.uraian)
-          ? Math.round(tarifAsli * 0.3)
-          : tarifAsli;
-        const cleanKet = prev.ket === "30%" ? "" : (prev.ket || "");
+        const pot30 = isItemPot30(item);
+        const manualKet = String(prev.ket || "").replace(/30%/g, "").trim();
+        const ketFinal = pot30 ? (manualKet ? `30% (${manualKet})` : "30%") : manualKet;
 
         return {
           uraian: normalizeDisplayUraian(item.uraian),
           qty,
           satuan: item.satuan || "hari",
-          tarif: tarifRincian,
-          ket: cleanKet
+          tarif: tarifAsli,
+          pot30,
+          ket: ketFinal
         };
       });
     }
 
+    function syncRincianBiayaToRiil() {
+      riilItems = (rbItems || []).map((item, idx) => {
+        const prev = riilItems[idx] || {};
+        const qty = Math.max(0, Number(item.qty) || 0);
+        const tarifAsli = Math.max(0, Number(item.tarif) || 0);
+        const pot30 = isItemPot30(item);
+        const uraianRiil = prev.uraian && normalizeNameKey(prev.uraian) === normalizeNameKey(item.uraian)
+          ? prev.uraian
+          : item.uraian;
 
+        return {
+          uraian: uraianRiil,
+          qty,
+          satuan: item.satuan || "hari",
+          tarif: tarifAsli,
+          pot30
+        };
+      });
+    }
 
     function renderRiilEditor() {
       const container = document.getElementById("riilEditorList");
       container.innerHTML = riilItems
         .map((item, idx) => {
           const sub = calcRowAmount(item);
+          const pot30Checked = isItemPot30(item);
           return `
             <div class="structured-row-card">
               <div class="structured-row-top">
@@ -4032,8 +4063,14 @@
               <div class="structured-row-bottom">
                 <input type="number" min="0" step="1" value="${item.qty > 0 ? item.qty : ""}" placeholder="Hari" title="Jumlah hari/satuan (0 jika langsung)" oninput="updateRiilField(${idx}, 'qty', this.value)" />
                 <input type="text" value="${escapeHtml(item.satuan || "hari")}" placeholder="hari" title="Satuan" oninput="updateRiilField(${idx}, 'satuan', this.value)" />
-                <input type="number" min="0" step="1" value="${item.tarif > 0 ? item.tarif : ""}" placeholder="Tarif / Nominal Rp" title="Tarif satuan atau nominal langsung" oninput="updateRiilField(${idx}, 'tarif', this.value)" />
-                <div class="subtotal-pill" title="Jumlah Baris">Rp ${formatRibuan(sub)}</div>
+                <input type="number" min="0" step="1" value="${item.tarif > 0 ? item.tarif : ""}" placeholder="Tarif / Nominal Rp" title="Tarif dasar (otomatis dikali 30% jika dicentang)" oninput="updateRiilField(${idx}, 'tarif', this.value)" />
+                <div class="subtotal-pill" title="Jumlah Baris (setelah rumus potongan 30% jika aktif)">Rp ${formatRibuan(sub)}</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:${pot30Checked ? "#0f766e" : "#475569"};cursor:pointer;">
+                  <input type="checkbox" ${pot30Checked ? "checked" : ""} onchange="updateRiilField(${idx}, 'pot30', this.checked)" />
+                  Potongan 30% ${pot30Checked && Number(item.tarif) > 0 ? `(Tarif 30%: Rp ${formatRibuan(getEffectiveTarif(item))})` : ""}
+                </label>
               </div>
             </div>
           `;
@@ -4045,11 +4082,19 @@
       if (!riilItems[idx]) return;
       if (field === "qty" || field === "tarif") {
         riilItems[idx][field] = Math.max(0, Number(val) || 0);
+      } else if (field === "pot30") {
+        riilItems[idx].pot30 = Boolean(val);
       } else {
         riilItems[idx][field] = val;
+        if (field === "uraian" && typeof riilItems[idx].pot30 !== "boolean") {
+          riilItems[idx].pot30 = isPenginapanItem(val);
+        }
       }
       syncRiilToRincianBiaya();
       saveCurrentPersonEdits();
+      if (field === "pot30") {
+        renderRiilEditor();
+      }
       renderRbEditor();
       renderAssignedEmployeesUI();
       renderReceipt();
@@ -4061,7 +4106,7 @@
     }
 
     function addRiilRow() {
-      riilItems.push({uraian: "Pengeluaran Riil Lainnya", qty: 0, satuan: "hari", tarif: 0});
+      riilItems.push({uraian: "Pengeluaran Riil Lainnya", qty: 0, satuan: "hari", tarif: 0, pot30: false});
       syncRiilToRincianBiaya();
       saveCurrentPersonEdits();
       renderRiilEditor();
@@ -4085,7 +4130,8 @@
       container.innerHTML = rbItems
         .map((item, idx) => {
           const sub = calcRowAmount(item);
-          const ketDisplay = item.ket === "30%" ? "" : (item.ket || "");
+          const pot30Checked = isItemPot30(item);
+          const ketManualOnly = String(item.ket || "").replace(/^30%\s*(?:\((.*)\))?$/i, "$1").trim();
           return `
             <div class="structured-row-card">
               <div class="structured-row-top">
@@ -4096,11 +4142,15 @@
               <div class="structured-row-bottom">
                 <input type="number" min="0" step="1" value="${item.qty > 0 ? item.qty : ""}" placeholder="Hari" title="Jumlah hari/satuan (0 jika langsung)" oninput="updateRbField(${idx}, 'qty', this.value)" />
                 <input type="text" value="${escapeHtml(item.satuan || "hari")}" placeholder="hari" title="Satuan" oninput="updateRbField(${idx}, 'satuan', this.value)" />
-                <input type="number" min="0" step="1" value="${item.tarif > 0 ? item.tarif : ""}" placeholder="Tarif / Nominal Rp" title="Tarif satuan atau nominal langsung" oninput="updateRbField(${idx}, 'tarif', this.value)" />
-                <div class="subtotal-pill" title="Jumlah Baris">Rp ${formatRibuan(sub)}</div>
+                <input type="number" min="0" step="1" value="${item.tarif > 0 ? item.tarif : ""}" placeholder="Tarif / Nominal Rp" title="Tarif dasar (otomatis dikali 30% jika dicentang)" oninput="updateRbField(${idx}, 'tarif', this.value)" />
+                <div class="subtotal-pill" title="Jumlah Baris (setelah rumus potongan 30% jika aktif)">Rp ${formatRibuan(sub)}</div>
               </div>
-              <div style="margin-top:2px;">
-                <input type="text" value="${escapeHtml(ketDisplay)}" placeholder="Keterangan manual (kolom KET.)" title="Keterangan untuk kolom KET. pada Rincian Biaya" oninput="updateRbField(${idx}, 'ket', this.value)" />
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:${pot30Checked ? "#0f766e" : "#475569"};cursor:pointer;white-space:nowrap;">
+                  <input type="checkbox" ${pot30Checked ? "checked" : ""} onchange="updateRbField(${idx}, 'pot30', this.checked)" />
+                  Potongan 30%
+                </label>
+                <input type="text" value="${escapeHtml(ketManualOnly)}" placeholder="${pot30Checked ? 'Otomatis: 30% (isi tambahan jika ada)' : 'Keterangan manual (kolom KET.)'}" title="Keterangan untuk kolom KET. pada Rincian Biaya" oninput="updateRbField(${idx}, 'ket', this.value)" />
               </div>
             </div>
           `;
@@ -4112,10 +4162,29 @@
       if (!rbItems[idx]) return;
       if (field === "qty" || field === "tarif") {
         rbItems[idx][field] = Math.max(0, Number(val) || 0);
+      } else if (field === "pot30") {
+        rbItems[idx].pot30 = Boolean(val);
+        const manualPart = String(rbItems[idx].ket || "").replace(/^30%\s*(?:\((.*)\))?$/i, "$1").trim();
+        rbItems[idx].ket = rbItems[idx].pot30
+          ? (manualPart ? `30% (${manualPart})` : "30%")
+          : manualPart;
+      } else if (field === "ket") {
+        const cleanVal = String(val || "").replace(/^30%\s*/i, "").trim();
+        rbItems[idx].ket = isItemPot30(rbItems[idx])
+          ? (cleanVal ? `30% (${cleanVal})` : "30%")
+          : cleanVal;
       } else {
         rbItems[idx][field] = val;
+        if (field === "uraian" && typeof rbItems[idx].pot30 !== "boolean") {
+          rbItems[idx].pot30 = isPenginapanItem(val);
+        }
       }
+      syncRincianBiayaToRiil();
       saveCurrentPersonEdits();
+      if (field === "pot30") {
+        renderRbEditor();
+      }
+      renderRiilEditor();
       renderAssignedEmployeesUI();
       renderReceipt();
       const cards = document.querySelectorAll("#rbEditorList .structured-row-card");
@@ -4126,17 +4195,21 @@
     }
 
     function addRincianBiayaRow() {
-      rbItems.push({uraian: "Biaya Lainnya", qty: 0, satuan: "hari", tarif: 0, ket: ""});
+      rbItems.push({uraian: "Biaya Lainnya", qty: 0, satuan: "hari", tarif: 0, pot30: false, ket: ""});
+      syncRincianBiayaToRiil();
       saveCurrentPersonEdits();
       renderRbEditor();
+      renderRiilEditor();
       renderAssignedEmployeesUI();
       renderReceipt();
     }
 
     function removeRbRow(idx) {
       rbItems.splice(idx, 1);
+      syncRincianBiayaToRiil();
       saveCurrentPersonEdits();
       renderRbEditor();
+      renderRiilEditor();
       renderAssignedEmployeesUI();
       renderReceipt();
     }
@@ -4239,7 +4312,7 @@
       const rowsHtml = personRiilItems
         .map((item, idx) => {
           const qty = Number(item.qty) || 0;
-          const tarif = Number(item.tarif) || 0;
+          const tarif = getEffectiveTarif(item);
           const amount = calcRowAmount(item);
           const formulaHtml =
             qty > 0 && tarif > 0
@@ -4367,8 +4440,11 @@
       const rowsHtml = personRbItems
         .map((item, idx) => {
           const qty = Number(item.qty) || 0;
-          const tarif = Number(item.tarif) || 0;
+          const pot30 = isItemPot30(item);
+          const tarif = getEffectiveTarif(item);
           const amount = calcRowAmount(item);
+          const manualKet = String(item.ket || "").replace(/^30%\s*(?:\((.*)\))?$/i, "$1").trim();
+          const ketDisplay = pot30 ? (manualKet ? `30% (${manualKet})` : "30%") : manualKet;
           const formulaHtml =
             qty > 0 && tarif > 0
               ? `<div class="rb-formula">
@@ -4393,7 +4469,7 @@
                   <span>${amount > 0 ? formatRibuan(amount) : "-"}</span>
                 </div>
               </td>
-              <td style="width:74px;text-align:center;">${escapeHtml(item.ket === "30%" ? "" : (item.ket || ""))}</td>
+              <td style="width:74px;text-align:center;font-weight:${pot30 ? "700" : "400"};">${escapeHtml(ketDisplay)}</td>
             </tr>
           `;
         })
@@ -4519,7 +4595,7 @@
       return (personRbItems || []).map((rbItem, idx) => {
         const amt = calcRowAmount(rbItem);
         const qty = Number(rbItem.qty) || 0;
-        const tarif = Number(rbItem.tarif) || 0;
+        const tarif = getEffectiveTarif(rbItem);
         const baseLabel = rbItem.uraian || `Item ${idx + 1}`;
         const label =
           qty > 0 && tarif > 0
@@ -4691,18 +4767,18 @@
     }
 
     function renderPersonDocumentsHtml(personData, personRbItems, personRiilItems, sharedMeta) {
-      if (activeDocView === "riil") {
-        return buildPengeluaranRiilSheetHtml(personData, personRiilItems, sharedMeta);
-      }
       if (activeDocView === "rincian") {
         return buildRincianBiayaSheetHtml(personData, personRbItems, sharedMeta);
+      }
+      if (activeDocView === "riil") {
+        return buildPengeluaranRiilSheetHtml(personData, personRiilItems, sharedMeta);
       }
       if (activeDocView === "kuitansi") {
         return buildKuitansiSheetHtml(personData, personRbItems, personRiilItems, sharedMeta);
       }
       return (
-        buildPengeluaranRiilSheetHtml(personData, personRiilItems, sharedMeta) +
         buildRincianBiayaSheetHtml(personData, personRbItems, sharedMeta) +
+        buildPengeluaranRiilSheetHtml(personData, personRiilItems, sharedMeta) +
         buildKuitansiSheetHtml(personData, personRbItems, personRiilItems, sharedMeta)
       );
     }
