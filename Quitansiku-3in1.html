@@ -2643,34 +2643,7 @@
 
     const defaultEmployees = [
       {name: "Ishak Amin Rusly, ST., MT.", nip: "19720813 200212 1 007", rek: "IV/b - Kepala Bidang Infrastruktur dan Kewilayahan"},
-      {name: "Ir. H. Andi Bakti Haruni, C.E.S.", nip: "19650531 199111 1 001", rek: "IV.d - Analis Kebijakan Utama"},
-      {name: "Ariany Rofaidah, ST, M.Si", nip: "19690624 199803 2 006", rek: "IV/c - Fungsional Perencana Ahli Madya"},
-      {name: "Debia Arida, SP, MP", nip: "19700102 199803 2 004", rek: "IV/b - Fungsional Perencana Ahli Madya"},
-      {name: "Anna Buana Syamson, S.Hut, M.Si", nip: "19750205 200502 2 003", rek: "IV/b - Fungsional Perencana Ahli Madya"},
-      {name: "Aryanti Sayadi, SP", nip: "19710503 200701 2 026", rek: "IV/A - Fungsional Perencana Ahli Madya"},
-      {name: "Nurwira Rahayu Mubar, ST, M.Si", nip: "19790203 200604 2 013", rek: "IV/B - Fungsional Perencana Ahli Madya"},
-      {name: "A. Amrul, S.Sos", nip: "19770908 200801 1 009", rek: "III/C - Fungsional Perencana Ahli Muda"},
-      {name: "Zulkarnain, S.A.P", nip: "19740611 200801 1 014", rek: "III/b - Fungsional Perencana Ahli Pertama"},
-      {name: "Sri Agustiati Bachtiar, S.Pi, M.Si", nip: "19730802 199803 2 010", rek: "IV/B - Fungsional Perencana Ahli Madya"},
-      {name: "Ince Abdullah Yusuf, SH", nip: "19720311 199403 1 007", rek: "III/d - Penelaah Teknis Kebijakan"},
-      {name: "Ika Mariescha M. Tanro, ST, M.Si", nip: "19880506 201101 2 006", rek: "III/d - Fungsional Perencana Ahli Muda"},
-      {name: "Abd. Kadir", nip: "19690315 200701 1 027", rek: "III/a - Pengadministrasi Perencanaan dan Program"},
-      {name: "Evi Silviana Putri, S.E.,M.M", nip: "19830930 201001 2 017", rek: "III/d - Fungsional Perencana Ahli Muda"},
-      {name: "Suahir, SE.,MM", nip: "19690715 199003 1 013", rek: "IV/a - Penelaah Teknis Kebijakan"},
-      {name: "Ratu Beatris, S.Pd., M.M", nip: "19800411 201001 2 020", rek: "III/B - Penelaah Teknis Kebijakan"},
-      {name: "Mohammad Nazar Akbar, ST, M.Si", nip: "19781003 201101 1 004", rek: "III/d - Fungsional Perencana Ahli Muda"},
-      {name: "M. Taufik Akmal Arsam, ST, MT", nip: "19860911 201101 1 004", rek: "III/d - Fungsional Perencana Ahli Muda"},
-      {name: "Firmansyah Imbang", nip: "19700520 200801 1 016", rek: "II/d - Pengadministrasi Perencanaan dan Program"},
-      {name: "Fikri Alqian N, S.Tr.IP", nip: "20000825 202208 1 002", rek: "III/a - Penelaah Teknis Kebijakan"},
-      {name: "Kurniati, SP, MM", nip: "19760318 202521 2 009", rek: "IX - Penata Layanan Operasional"},
-      {name: "Harbiah Tahir, SE", nip: "19870610 202521 2 035", rek: "IX - Penata Layanan Operasional"},
-      {name: "Andi Muhammad Kadir S, SH", nip: "19930103 202521 1 027", rek: "IX - Penata Layanan Operasional"},
-      {name: "Ega Yusraningsih Yunus, S.Pt", nip: "19931221 202521 2 024", rek: "IX - Penata Layanan Operasional"},
-      {name: "Ditha Hadiyanti Kiraman, S.Si", nip: "19950829 202521 2 028", rek: "IX - Penata Layanan Operasional"},
-      {name: "Fawuziah, S.PWK", nip: "19981010 202521 2 020", rek: "IX - Penata Layanan Operasional"},
-      {name: "Rizaldi", nip: "19930903 202521 1 027", rek: "IX - Pengadministrasi Perkantoran"},
-      {name: "Achmad Harry Darmawan Hasrullah, S.H", nip: "199606222025211041", rek: "Pengelola Layanan Operasional"}
-    ];
+      ];
 
     let employees = JSON.parse(localStorage.getItem("bappelitbangda_employees")) || defaultEmployees;
     let customLogoDataUrl = localStorage.getItem("bappelitbangda_logo") || "";
@@ -4251,9 +4224,6 @@
         restorePrintModeAfterPrint = null;
         setPrintMode(prev, true);
       }
-      if (typeof performLogoutImmediate === "function") {
-        performLogoutImmediate();
-      }
     });
 
     function updatePaperSize(size) {
@@ -5280,6 +5250,7 @@
         applyDefaultPptkToInputs(true, activeBidang);
       }
       if (typeof renderReceipt === "function") renderReceipt();
+      if (typeof resetIdleLogoutTimer === "function") resetIdleLogoutTimer();
     }
 
     function bukaDashboardInjected() {
@@ -5318,6 +5289,7 @@
         return;
       }
 
+      errorBox.textContent = 'Nama Pengguna, Bidang, atau Kata Sandi salah!';
       errorBox.style.display = 'none';
       localStorage.removeItem(LOGIN_SESSION_KEY);
       localStorage.removeItem(LOGIN_BIDANG_KEY);
@@ -5336,7 +5308,51 @@
       passInp.type = passInp.type === 'password' ? 'text' : 'password';
     }
 
-    function performLogoutImmediate() {
+    const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 menit tanpa proses editing / aktivitas
+    let idleLogoutTimer = null;
+
+    function clearIdleLogoutTimer() {
+      if (idleLogoutTimer) {
+        clearTimeout(idleLogoutTimer);
+        idleLogoutTimer = null;
+      }
+    }
+
+    function resetIdleLogoutTimer() {
+      clearIdleLogoutTimer();
+      const isLoggedIn = Boolean(getLoggedInUserName() && getLoggedInBidang());
+      if (!isLoggedIn) return;
+
+      idleLogoutTimer = setTimeout(() => {
+        if (getLoggedInUserName() && getLoggedInBidang()) {
+          performLogoutImmediate(true);
+        }
+      }, IDLE_TIMEOUT_MS);
+    }
+
+    function setupIdleAutoLogout() {
+      const editActivityEvents = ["input", "change", "keydown", "paste", "click"];
+      editActivityEvents.forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+          // Reset timer setiap kali ada interaksi / editing di dalam aplikasi utama
+          if (e.target && e.target.closest && e.target.closest("#loginScreen, #splashScreen")) {
+            return;
+          }
+          if (getLoggedInUserName() && getLoggedInBidang()) {
+            resetIdleLogoutTimer();
+          }
+        }, true);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && getLoggedInUserName() && getLoggedInBidang()) {
+          resetIdleLogoutTimer();
+        }
+      });
+    }
+
+    function performLogoutImmediate(isAutoTimeout = false) {
+      clearIdleLogoutTimer();
       localStorage.removeItem(LOGIN_SESSION_KEY);
       localStorage.removeItem(LOGIN_BIDANG_KEY);
       sessionStorage.removeItem(LOGIN_SESSION_KEY);
@@ -5352,15 +5368,25 @@
         const passEl = document.getElementById('loginPassword');
         const errEl = document.getElementById('loginErrorBox');
         if (passEl) passEl.value = '';
-        if (errEl) errEl.style.display = 'none';
+        if (errEl) {
+          if (isAutoTimeout) {
+            errEl.textContent = "Sesi Anda telah berakhir secara otomatis selama 30 menit. Silakan login kembali.";
+            errEl.style.display = 'block';
+          } else {
+            errEl.textContent = "Nama Pengguna, Bidang, atau Kata Sandi salah!";
+            errEl.style.display = 'none';
+          }
+        }
         loginEl.style.display = 'flex';
       }
     }
 
     function logoutToLoginScreen() {
       if (!confirm("Logout dan kembali ke layar login?")) return;
-      performLogoutImmediate();
+      performLogoutImmediate(false);
     }
+
+    setupIdleAutoLogout();
   </script>
 
   <!-- TOMBOL TOGGLE EDITOR / PRATINJAU DOKUMEN UNTUK LAYAR HP -->
