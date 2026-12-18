@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nota Catering - 285 Catering</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2e7d32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3461/3461973.png">
+    
+    <style>
+    :root {
+        --primary-color: #0740aa;
+        --secondary-color: #2e8d09;
+        --danger-color: #d32f2f;
+        --background-color: #0740aa;
+        --text-color: #212121;
+        --border-color: #cccccc;
+    }
+
+    * {
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background-color: var(--background-color) !important;
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 550px;
+        margin: 20px auto; 
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 24px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        border: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 481px) {
+        .container {
+            margin: 20px auto; 
+        }
+    }
+
+    .app-header {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        gap: 16px;
+    }
+
+    .app-header img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border-radius: 12px;
+    }
+
+    .header-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .app-header h1 {
+        margin: 0;
+        font-size: 26px;
+        color: var(--primary-color);
+        font-weight: bold;
+    }
+
+    .app-header p {
+        margin: 4px 0 0 0;
+        font-size: 15px;
+        color: #666666;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin: 28px 0 14px 0;
+        background-color: #e3f2fd;
+        padding: 10px 16px;
+        border-left: 6px solid var(--primary-color);
+        border-radius: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 17px;
+        color: #333333;
+    }
+
+    input[type="text"], input[type="date"], input[type="file"] {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 18px;
+        border: 2px solid var(--border-color);
+        border-radius: 16px;
+        background-color: #ffffff;
+        color: #000000;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus, input[type="file"]:focus {
+        border-color: var(--primary-color);
+    }
+
+    .hari-petunjuk {
+        margin-top: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #c62828;
+        background-color: #ffebee;
+        padding: 6px 14px;
+        border-radius: 12px;
+        display: inline-block;
+    }
+
+    .day-row {
+        background: #fbfbfb;
+        border: 2px dashed #cccccc;
+        border-radius: 16px;
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+    .qty-counter {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .counter-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #ffffff;
+        border: 2px solid var(--border-color);
+        border-radius: 16px;
+        padding: 6px;
+    }
+
+    .btn-counter {
+        width: 55px;
+        height: 55px;
+        font-size: 26px;
+        font-weight: bold;
+        background-color: #f5f5f5;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333333;
+    }
+
+    .btn-counter:active {
+        background-color: #e0e0e0;
+    }
+
+    .qty-input {
+        width: 70px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        border: none;
+        background: transparent;
+        color: #000000;
+    }
+
+    .btn-submit, .btn-secondary, .btn-danger {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        border: none;
+        border-radius: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: opacity 0.2s;
+    }
+
+    .btn-submit:active, .btn-secondary:active, .btn-danger:active {
+        opacity: 0.85;
+    }
+
+    .btn-submit {
+        background-color: var(--primary-color);
+        color: white;
+        margin-top: 15px;
+    }
+
+    .btn-secondary {
+        background-color: var(--secondary-color);
+        color: white;
+        margin-top: 25px;
+    }
+
+    .btn-danger {
+        background-color: var(--danger-color);
+        color: white;
+        margin-top: 12px;
+    }
+
+    .log-box {
+        background-color: #e3f2fd;
+        border: 2px solid #bbdefb;
+        padding: 14px;
+        border-radius: 16px;
+        font-size: 16px;
+        margin-top: 15px;
+        line-height: 1.5;
+    }
+
+    #print-content {
+        display: none;
+    }
+
+    @media (max-width: 480px) {
+        body { 
+            padding: 0; 
+            background-color: #0740aa !important; 
+        }
+        .container { 
+            padding: 20px; 
+            border-radius: 20px; 
+            background: #ffffff !important; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 15px !important; 
+            width: calc(100% - 30px); 
+        }
+    }
+
+    /* ==========================================================================
+       DESAIN PRINT NOTA
+       ========================================================================== */
+    .pdf-page {
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt;
+        box-sizing: border-box;
+        padding: 0;
+        line-height: 1.2;          
+        letter-spacing: 0.5px;     
+    }
+    
+    .kop-surat {
+        display: table;
+        width: 100%;
+        border-bottom: 3px double #000;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        background: #ffffff !important;
+    }
+    .kop-logo {
+        display: table-cell;
+        vertical-align: middle;
+        width: 100px;
+        background: #ffffff !important;
+    }
+    
+    .kop-logo img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        display: block;
+        background: transparent !important;
+    }
+    
+    .kop-text {
+        display: table-cell;
+        vertical-align: middle;
+        padding-left: 20px;
+        background: #ffffff !important;
+    }
+    .kop-text h2 {
+        margin: 0;
+        font-size: 22pt;
+        font-weight: bold;
+    }
+    .kop-text p {
+        margin: 2px 0 0 0;
+        font-size: 11pt;
+    }
+    .invoice-title {
+        text-align: center;
+        font-size: 16pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 25px 0 15px 0;
+        text-decoration: underline;
+    }
+    .meta-table {
+        width: 100%;
+        margin-bottom: 20px;
+        font-size: 11pt;
+    }
+    .meta-table td {
+        padding: 4px 0;
+        vertical-align: top;
+    }
+    
+    .invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        font-size: 11pt;
+    }
+    .invoice-table th, .invoice-table td {
+        border: 1px solid #000;
+        padding: 8px;
+    }
+    .invoice-table th {
+        background-color: #f2f2f2;
+        text-align: center;
+        font-weight: bold;
+    }
+    
+    .col-no { width: 6%; }
+    .col-hari { width: 34%; white-space: nowrap; } 
+    .col-qty { width: 18%; }
+    .col-satuan { width: 20%; }
+    .col-total { width: 22%; }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    
+    .terbilang-box {
+        border: 1px solid #000;
+        padding: 10px;
+        margin-top: 10px;
+        font-weight: bold;
+        font-style: italic;
+        font-size: 11pt;
+        text-align: center;
+    }
+    .closing-text {
+        margin-top: 20px;
+        font-size: 11pt;
+    }
+    
+    /* Area Tanda Tangan & Stempel (Posisi Stempel Dapat Diatur Bebas) */
+    .ttd-section {
+        margin-top: 35px;
+        float: right;
+        width: 220px;
+        text-align: center;
+        font-size: 11pt;
+        background: #ffffff !important;
+    }
+    .ttd-img-container {
+        position: relative;
+        height: 90px; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 5px 0;
+        background: #ffffff !important; 
+    }
+    .stempel-layer {
+        position: absolute;
+        max-height: 119px; 
+        max-width: 119px;
+        width: 125px;
+        height: 125px;
+        object-fit: contain;
+        opacity: 0.85;
+        left: 15px;
+        top: -18px;         
+        z-index: 1;
+        background: transparent !important; 
+        mix-blend-mode: multiply;    
+    }
+    .ttd-layer {
+        position: absolute;
+        max-height: 55px;
+        max-width: 150px;
+        object-fit: contain;
+        z-index: 2;    
+        background: transparent !important;
+        mix-blend-mode: multiply; 
+    }
+
+    @media print {
+        @page {
+            size: A4 portrait !important;
+            margin: 10mm 15mm 15mm 15mm !important;
+        }
+        html, body {
+            background: #ffffff !important;
+            color: #000000 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        #form-container {
+            display: none !important; 
+        }
+        #print-content {
+            display: block !important; 
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="container" id="form-container">
+        <div class="app-header">
+            <img id="appLogoPreview" src="logo.png" alt="Logo 285 Catering" onerror="this.style.display='none';">
+            <div class="header-text">
+                <h1>285 Catering</h1>
+                <p>Sistem Log Kiriman & Rekap Nota Tagihan</p>
+            </div>
+        </div>
+
+        <form id="orderForm" onsubmit="simpanHarian(event)">
+            <div class="section-title">Data Pelanggan & Pengaturan</div>
+            
+            <div class="form-group">
+                <label for="inputLogo">Ganti Logo Kop Nota (Opsional):</label>
+                <input type="file" id="inputLogo" accept="image/*" onchange="bacaLogoGaleri(this)">
+            </div>
+
+            <div class="form-group">
+                <label for="inputTtd">Ganti Tanda Tangan (Opsional):</label>
+                <input type="file" id="inputTtd" accept="image/*" onchange="bacaTtdGaleri(this)">
+            </div>
+
+            <div class="form-group">
+                <label for="inputStempel">Ganti Gambar Stempel Warna (Opsional):</label>
+                <input type="file" id="inputStempel" accept="image/png, image/*" onchange="bacaStempelGaleri(this)">
+            </div>
+
+            <div class="form-group">
+                <label for="inputNama">Nama Pelanggan:</label>
+                <input type="text" id="inputNama" value="FISCA Group" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inputAlamat">Alamat:</label>
+                <input type="text" id="inputAlamat" value="Mall Nipa Lt.4 (Office) Jl. Urip Sumoharjo No.23C, Panaikang, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90231" required>
+            </div>
+
+            <div class="section-title">Input Pengantaran Hari Ini</div>
+
+            <div class="form-group">
+                <label for="inputTanggalAwal">Pilih Tanggal Kirim:</label>
+                <input type="date" id="inputTanggalAwal" required onchange="updateNamaHariPetunjuk()">
+                <div id="petunjukHari" class="hari-petunjuk">Hari: -</div>
+            </div>
+
+            <div class="day-row">
+                <div class="qty-counter">
+                    <label>Jumlah Porsi (Pax):</label>
+                    <div class="counter-wrapper">
+                        <button type="button" class="btn-counter" onclick="changeQty(-1)">-</button>
+                        <input type="text" id="qtyHarian" class="qty-input" value="8" readonly>
+                        <button type="button" class="btn-counter" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">💾 SIMPAN KIRIMAN HARI INI</button>
+            
+            <div style="margin-top: 10px; font-size: 14px; color: #555;">
+                *Data kiriman tersimpan di HP. Lakukan setiap hari selesai pengantaran.
+            </div>
+
+            <div id="statusSimpan" class="log-box">Belum ada data tersimpan untuk minggu ini.</div>
+
+            <button type="button" class="btn-secondary" onclick="buatDanCetakNota()">🖨️ LIHAT & REKAP NOTA JUMAT</button>
+            <button type="button" class="btn-danger" style="font-size: 17px;" onclick="hapusSemuaData()">🗑️ RESET DATA REKAP MINGGU INI</button>
+        </form>
+    </div>
+
+    <div class="pdf-page" id="print-content">
+        <div class="kop-surat">
+            <div class="kop-logo">
+                <img id="logoCatering" src="logo.png" alt="Logo" onerror="this.style.display='none';">
+            </div>
+            <div class="kop-text">
+                <h2>285 Catering</h2>
+                <p>Alamat : Jalan Manuruki BTN Tabaria B.7 No.2 Makassar</p>
+                <p>Contact Person : 0811440911 (WhatsApp)</p>
+            </div>
+        </div>
+
+        <div class="invoice-title">NOTA TAGIHAN (INVOICE)</div>
+
+        <table class="meta-table">
+            <tr><td style="width: 25%;">Nama Pelanggan</td><td style="width: 3%;">:</td><td id="printNama" style="font-weight:bold;">-</td></tr>
+            <tr><td>Alamat</td><td>:</td><td id="printAlamat">-</td></tr>
+            <tr><td>Tanggal Nota</td><td>:</td><td id="printTanggalNota">-</td></tr>
+            <tr><td>No. Invoice</td><td>:</td><td id="printNoInvoice" style="font-weight:bold;">-</td></tr>
+        </table>
+
+        <div style="font-weight: bold; margin-top: 15px; font-size: 11pt;">RINCIAN PESANAN</div>
+
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th class="col-no">NO</th>
+                    <th class="col-hari">HARI PESANAN</th>
+                    <th class="col-qty">BANYAKNYA</th>
+                    <th class="col-satuan">SATUAN</th>
+                    <th class="col-total">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody id="printTableBody"></tbody>
+            <tfoot>
+                <tr style="font-weight: bold;">
+                    <td colspan="2" class="text-center">TOTAL PESANAN</td>
+                    <td class="text-center" id="printTotalPax">-</td>
+                    <td class="text-center">TOTAL TAGIHAN</td>
+                    <td class="text-right" id="printTotalTagihan">-</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="terbilang-box">
+            Terbilang: <span id="printTerbilang">-</span>
+        </div>
+
+        <div class="closing-text">
+            Demikian nota tagihan ini dibuat. Atas perhatian dan kerjasamanya diucapkan terima kasih.
+        </div>
+
+        <div class="ttd-section">
+            <span id="printTempatTanggal">-</span><br>
+            Hormat saya,<br>
+            <div class="ttd-img-container">
+                <img id="printStempelImg" class="stempel-layer" src="stempel.png" alt="Stempel" onerror="this.style.display='none';">
+                <img id="printTtdImg" class="ttd-layer" src="ttd.png" alt="Tanda Tangan" onerror="this.style.display='none';">
+            </div>
+            <b>( Suzan )</b>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('PWA Service Worker terdaftar!', reg))
+                    .catch(err => console.log('Gagal registrasi Service Worker', err));
+            });
+        }
+
+        const HARGA_PER_PAX = 25000;
+
+        // Konfigurasi gambar default (ubah nama file atau URL jika perlu)
+        const DEFAULT_ASSETS = {
+            logo: 'logo-285.png',
+            ttd: 'ttd.png',
+            stempel: 'stempel.png'
+        };
+        
+        window.onload = function() {
+            const tglInput = document.getElementById('inputTanggalAwal');
+            const hariIni = new Date();
+            const yyyy = hariIni.getFullYear();
+            const mm = String(hariIni.getMonth() + 1).padStart(2, '0');
+            const dd = String(hariIni.getDate()).padStart(2, '0');
+            tglInput.value = `${yyyy}-${mm}-${dd}`;
+            
+            updateNamaHariPetunjuk();
+            tampilkanLogStatus();
+            muatLogoTersimpan();
+            muatTtdTersimpan();
+            muatStempelTersimpan();
+        };
+
+        function terapkanGambar(imgEl, src) {
+            if (!imgEl) return;
+            imgEl.onload = function() {
+                this.style.display = 'block';
+            };
+            imgEl.onerror = function() {
+                this.style.display = 'none';
+            };
+            imgEl.src = src;
+        }
+
+        function bacaLogoGaleri(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+                    localStorage.setItem('catering_logo', base64Image);
+                    terapkanGambar(document.getElementById('appLogoPreview'), base64Image);
+                    terapkanGambar(document.getElementById('logoCatering'), base64Image);
+                    alert("Logo kop nota berhasil diperbarui!");
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function muatLogoTersimpan() {
+            const savedLogo = localStorage.getItem('catering_logo') || DEFAULT_ASSETS.logo;
+            terapkanGambar(document.getElementById('appLogoPreview'), savedLogo);
+            terapkanGambar(document.getElementById('logoCatering'), savedLogo);
+        }
+
+        function bacaTtdGaleri(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+                    localStorage.setItem('catering_ttd', base64Image);
+                    terapkanGambar(document.getElementById('printTtdImg'), base64Image);
+                    alert("Tanda tangan berhasil dimuat dan disimpan!");
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function muatTtdTersimpan() {
+            const savedTtd = localStorage.getItem('catering_ttd') || DEFAULT_ASSETS.ttd;
+            terapkanGambar(document.getElementById('printTtdImg'), savedTtd);
+        }
+
+        function bacaStempelGaleri(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+                    localStorage.setItem('catering_stempel', base64Image);
+                    terapkanGambar(document.getElementById('printStempelImg'), base64Image);
+                    alert("Stempel warna berhasil dimuat dan disimpan!");
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function muatStempelTersimpan() {
+            const savedStempel = localStorage.getItem('catering_stempel') || DEFAULT_ASSETS.stempel;
+            terapkanGambar(document.getElementById('printStempelImg'), savedStempel);
+        }
+
+        function updateNamaHariPetunjuk() {
+            const tglVal = document.getElementById('inputTanggalAwal').value;
+            const petunjukBox = document.getElementById('petunjukHari');
+            
+            if (tglVal) {
+                const namaHari = new Date(tglVal + "T12:00:00").toLocaleDateString('id-ID', { weekday: 'long' });
+                petunjukBox.innerText = `Hari Terpilih: ${namaHari}`;
+            } else {
+                petunjukBox.innerText = "Hari: -";
+            }
+        }
+
+        function changeQty(change) {
+            const input = document.getElementById('qtyHarian');
+            let val = parseInt(input.value) || 0;
+            val += change;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function formatRupiah(angka) {
+            return "Rp. " + angka.toLocaleString('id-ID');
+        }
+
+        function getFormattedDateIndo(dateObj) {
+            return dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function simpanHarian(event) {
+            event.preventDefault();
+            const tgl = document.getElementById('inputTanggalAwal').value;
+            const qty = parseInt(document.getElementById('qtyHarian').value) || 0;
+            
+            if(!tgl) {
+                alert("Pilih tanggal terlebih dahulu!");
+                return;
+            }
+
+            let dataLokal = JSON.parse(localStorage.getItem('catering_records')) || [];
+            
+            const indeksSama = dataLokal.findIndex(item => item.tanggal === tgl);
+            if(indeksSama > -1) {
+                dataLokal[indeksSama].qty = qty;
+            } else {
+                dataLokal.push({ tanggal: tgl, qty: qty });
+            }
+
+            dataLokal.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+            localStorage.setItem('catering_records', JSON.stringify(dataLokal));
+            
+            alert(`Berhasil menyimpan data tanggal ${getFormattedDateIndo(new Date(tgl + "T12:00:00"))}: ${qty} pax.`);
+            tampilkanLogStatus();
+        }
+
+        function tampilkanLogStatus() {
+            const logBox = document.getElementById('statusSimpan');
+            let dataLokal = JSON.parse(localStorage.getItem('catering_records')) || [];
+            
+            if(dataLokal.length === 0) {
+                logBox.innerHTML = "Belum ada data pengantaran tersimpan untuk minggu ini.";
+                return;
+            }
+
+            let htmlStr = "<b>Data Terkumpul Minggu Ini:</b><br>";
+            dataLokal.forEach(item => {
+                const namaHari = new Date(item.tanggal + "T12:00:00").toLocaleDateString('id-ID', { weekday: 'long' });
+                htmlStr += `• ${namaHari}, ${getFormattedDateIndo(new Date(item.tanggal + "T12:00:00"))} = <b>${item.qty} pax</b><br>`;
+            });
+            logBox.innerHTML = htmlStr;
+        }
+
+        function hapusSemuaData() {
+            if(confirm("Apakah Anda yakin ingin menghapus semua rekap data mingguan di HP? Tindakan ini tidak bisa dibatalkan.")) {
+                localStorage.removeItem('catering_records');
+                tampilkanLogStatus();
+                alert("Data rekap berhasil dibersihkan!");
+            }
+        }
+
+        function terbilang(angka) {
+            const bilasan = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
+            if (angka < 12) return bilasan[angka];
+            else if (angka < 20) return terbilang(angka - 10) + " Belas";
+            else if (angka < 100) return terbilang(Math.floor(angka / 10)) + " Puluh " + terbilang(angka % 10);
+            else if (angka < 200) return "Seratus " + terbilang(angka - 100);
+            else if (angka < 1000) return terbilang(Math.floor(angka / 100)) + " Ratus " + terbilang(angka % 100);
+            else if (angka < 2000) return "Seribu " + terbilang(angka - 1000);
+            else if (angka < 1000000) return terbilang(Math.floor(angka / 1000)) + " Ribu " + terbilang(angka % 1000);
+            else if (angka < 1000000000) return terbilang(Math.floor(angka / 1000000)) + " Juta " + terbilang(angka % 1000000);
+            else if (angka < 1000000000000) return terbilang(Math.floor(angka / 1000000000)) + " Miliar " + terbilang(angka % 1000000000);
+            return "";
+        }
+
+        function convertToTerbilangKoreksi(angka) {
+            if (angka === 0) return "Nol Rupiah";
+            return (terbilang(angka).trim() + " Rupiah.").replace(/\s+/g, " ");
+        }
+
+        function buatDanCetakNota() {
+            let dataLokal = JSON.parse(localStorage.getItem('catering_records')) || [];
+            
+            if(dataLokal.length === 0) {
+                alert("Gagal mencetak. Anda belum menginput data kiriman harian sama sekali!");
+                return;
+            }
+
+            const nama = document.getElementById('inputNama').value;
+            const alamat = document.getElementById('inputAlamat').value;
+            
+            const hariCetak = new Date();
+            const strTanggalNota = getFormattedDateIndo(hariCetak);
+            
+            const yyyy = hariCetak.getFullYear();
+            const mm = String(hariCetak.getMonth() + 1).padStart(2, '0');
+            const dd = String(hariCetak.getDate()).padStart(2, '0');
+            const strNoInvoice = `INV/${yyyy}/${mm}${dd}`;
+
+            document.getElementById('printNama').innerText = nama;
+            document.getElementById('printAlamat').innerText = alamat;
+            document.getElementById('printTanggalNota').innerText = strTanggalNota;
+            document.getElementById('printNoInvoice').innerText = strNoInvoice;
+            document.getElementById('printTempatTanggal').innerText = `Makassar, ${strTanggalNota}`;
+
+            const tableBody = document.getElementById('printTableBody');
+            tableBody.innerHTML = '';
+            let totalPax = 0;
+
+            dataLokal.forEach((item, index) => {
+                const currDate = new Date(item.tanggal + "T12:00:00");
+                const namaHariResmi = currDate.toLocaleDateString('id-ID', { weekday: 'long' });
+                const tglFormatTabel = `${namaHariResmi}, ${getFormattedDateIndo(currDate)}`;
+                
+                const subTotal = item.qty * HARGA_PER_PAX;
+                totalPax += item.qty;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="text-center">${index + 1}</td>
+                    <td>${tglFormatTabel}</td>
+                    <td class="text-center">${item.qty} pax</td>
+                    <td class="text-center">${formatRupiah(HARGA_PER_PAX)}</td>
+                    <td class="text-right">${formatRupiah(subTotal)}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            const totalTagihan = totalPax * HARGA_PER_PAX;
+            document.getElementById('printTotalPax').innerText = totalPax + " pax";
+            document.getElementById('printTotalTagihan').innerText = formatRupiah(totalTagihan);
+            document.getElementById('printTerbilang').innerText = convertToTerbilangKoreksi(totalTagihan);
+
+            muatLogoTersimpan();
+            muatTtdTersimpan();
+            muatStempelTersimpan();
+
+            const areaNota = document.getElementById('print-content');
+            areaNota.style.display = 'block';
+            
+            const judulAsli = document.title; 
+            document.title = `Nota_Catering_${nama}_${dd}-${mm}-${yyyy}`;
+
+            window.print();
+            
+            document.title = judulAsli; 
+            areaNota.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
