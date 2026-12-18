@@ -380,7 +380,6 @@
         font-size: 11pt;
     }
     
-    /* Area Tanda Tangan & Stempel (Posisi Stempel Dapat Diatur Bebas) */
     .ttd-section {
         margin-top: 35px;
         float: right;
@@ -424,11 +423,11 @@
 
     @media print {
         @page {
-            size: A4 portrait !important;
-            margin: 0 !important;
+            size: A4 portrait;
+            margin: 12mm 15mm 15mm 15mm;
         }
         html, body {
-            width: 210mm !important;
+            width: 100% !important;
             background: #ffffff !important;
             color: #000000 !important;
             padding: 0 !important;
@@ -441,9 +440,8 @@
         }
         #print-content {
             display: block !important;
-            width: 210mm !important;
-            min-height: 297mm !important;
-            padding: 12mm 15mm 15mm 15mm !important;
+            width: 100% !important;
+            padding: 0 !important;
         }
     }
 </style>
@@ -577,8 +575,8 @@
         }
 
         const HARGA_PER_PAX = 25000;
+        const ORIGINAL_TITLE = document.title;
 
-        // Konfigurasi gambar default (ubah nama file atau URL jika perlu)
         const DEFAULT_ASSETS = {
             logo: 'logo-285.png',
             ttd: 'ttd.png',
@@ -598,6 +596,11 @@
             muatLogoTersimpan();
             muatTtdTersimpan();
             muatStempelTersimpan();
+        };
+
+        window.onafterprint = function() {
+            document.title = ORIGINAL_TITLE;
+            document.getElementById('print-content').style.display = 'none';
         };
 
         function terapkanGambar(imgEl, src) {
@@ -785,9 +788,13 @@
             const areaNota = document.getElementById('print-content');
             areaNota.style.display = 'block';
 
+            document.title = "\u00A0";
             window.print();
             
-            areaNota.style.display = 'none';
+            setTimeout(() => {
+                document.title = ORIGINAL_TITLE;
+                areaNota.style.display = 'none';
+            }, 500);
         }
     </script>
 </body>
