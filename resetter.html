@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Visit Counter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0740aa;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #fbfcfd;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        button, a.btn-dashboard {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .btn-check {
+            background-color: #0740aa;
+            color: white;
+        }
+        .btn-check:hover {
+            background-color: #2980b9;
+        }
+        .btn-reset {
+            background-color: #fe7c0a;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        .btn-dashboard {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-dashboard:hover {
+            background-color: #219653;
+        }
+        .result-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            min-height: 20px;
+            color: #666;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .loading {
+            color: #e67e22;
+            font-style: italic;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .error-text {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Alat Bantu Monitor & Reset Visit Counter</h1>
+
+    <!-- ITEM 1: Realisasi Kegiatan 8 OPD -->
+    <div class="card" style="border-left-color: #9b59b6;">
+        <div class="card-title">1. Realisasi Kegiatan 8 OPD</div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="prosesCounter('opd', 'check')">👁️ Cek View</button>
+            <button class="btn-reset" onclick="prosesCounter('opd', 'reset')">🔄 Reset Counter</button>
+            <a href="#" id="link-opd" class="btn-dashboard" target="_blank">🌐 Link Dashboard</a>
+        </div>
+        <div class="result-box" id="result-opd">Belum ada aksi.</div>
+    </div>
+
+    <!-- ITEM 2: Detail OPD -->
+    <div class="card" style="border-left-color: #e67e22;">
+        <div class="card-title">2. Detail OPD</div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="prosesCounter('detail_opd', 'check')">👁️ Cek View</button>
+            <button class="btn-reset" onclick="prosesCounter('detail_opd', 'reset')">🔄 Reset Counter</button>
+            <a href="#" id="link-detail_opd" class="btn-dashboard" target="_blank">🌐 Link Dashboard</a>
+        </div>
+        <div class="result-box" id="result-detail_opd">Belum ada aksi.</div>
+    </div>
+
+    <!-- ITEM 3: Progres Strong Point -->
+    <div class="card" style="border-left-color: #3498db;">
+        <div class="card-title">3. Progres Strong Point</div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="prosesCounter('strongpoint', 'check')">👁️ Cek View</button>
+            <button class="btn-reset" onclick="prosesCounter('strongpoint', 'reset')">🔄 Reset Counter</button>
+            <a href="#" id="link-strongpoint" class="btn-dashboard" target="_blank">🌐 Link Dashboard</a>
+        </div>
+        <div class="result-box" id="result-strongpoint">Belum ada aksi.</div>
+    </div>
+
+    <!-- ITEM 4: Progres Kegiatan Internal BINFRASWIL -->
+    <div class="card" style="border-left-color: #2ecc71;">
+        <div class="card-title">4. Progres Kegiatan Internal BINFRASWIL</div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="prosesCounter('internal', 'check')">👁️ Cek View</button>
+            <button class="btn-reset" onclick="prosesCounter('internal', 'reset')">🔄 Reset Counter</button>
+            <a href="#" id="link-internal" class="btn-dashboard" target="_blank">🌐 Link Dashboard</a>
+        </div>
+        <div class="result-box" id="result-internal">Belum ada aksi.</div>
+    </div>
+
+    <!-- ITEM 5: Dashboard MYC 2025-2027 -->
+    <div class="card" style="border-left-color: #e74c3c;">
+        <div class="card-title">5. Dashboard MYC 2025-2027</div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="prosesCounter('myc', 'check')">👁️ Cek View</button>
+            <button class="btn-reset" onclick="prosesCounter('myc', 'reset')">🔄 Reset Counter</button>
+            <a href="#" id="link-myc" class="btn-dashboard" target="_blank">🌐 Link Dashboard</a>
+        </div>
+        <div class="result-box" id="result-myc">Belum ada aksi.</div>
+    </div>
+</div>
+
+<script>
+    // Masukkan 1 Web App URL pusat Anda yang aktif di bawah ini
+    const CENTRAL_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwKlisePJIa-gz545dRnzU_w7Cm9hC7XPS68_yXcP_50y66hCHFrxqr_pNheOkH1AEB/exec";
+
+    const DASHBOARD_IDS = ['opd', 'detail_opd', 'strongpoint', 'internal', 'myc'];
+
+    const DASHBOARD_LINKS = {
+        opd: "https://binfraswilzulsel.my.id/realisasi-8OPD.html",
+        detail_opd: "https://binfraswilzulsel.my.id/detail.html",
+        strongpoint: "https://binfraswilzulsel.my.id/db-sp2026",
+        internal: "https://binfraswilzulsel.my.id/db-internal",
+        myc: "https://binfraswilzulsel.my.id/db-mycinfo2"
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        for (const [kegiatan, url] of Object.entries(DASHBOARD_LINKS)) {
+            const linkElement = document.getElementById(`link-${kegiatan}`);
+            if (linkElement) {
+                linkElement.href = url;
+            }
+        }
+
+        DASHBOARD_IDS.forEach(kegiatan => {
+            const dataTersimpan = localStorage.getItem(`history-${kegiatan}`);
+            if (dataTersimpan) {
+                document.getElementById(`result-${kegiatan}`).innerHTML = dataTersimpan;
+            }
+        });
+    });
+
+    function prosesCounter(kegiatan, aksi) {
+        const resultDiv = document.getElementById(`result-${kegiatan}`);
+
+        if (
+            !CENTRAL_WEB_APP_URL ||
+            CENTRAL_WEB_APP_URL.includes("PASTE_URL_WEB_APP") ||
+            !CENTRAL_WEB_APP_URL.startsWith("https://script.google.com/")
+        ) {
+            resultDiv.innerHTML = "<span class='error-text'>⚠️ Gagal: CENTRAL_WEB_APP_URL belum diisi dengan URL Web App Google Script yang valid!</span>";
+            return;
+        }
+
+        if (aksi === 'reset') {
+            const yakin = confirm("Apakah Anda yakin ingin mereset counter ini menjadi 0?");
+            if (!yakin) return;
+        }
+
+        resultDiv.innerHTML = "<span class='loading'>Memproses permintaan ke Google Script...</span>";
+
+        const params = new URLSearchParams({
+            id: kegiatan,
+            [aksi]: 'true',
+            t: Date.now()
+        });
+        const finalUrl = `${CENTRAL_WEB_APP_URL}?${params.toString()}`;
+
+        fetch(finalUrl)
+            .then(async response => {
+                const rawText = await response.text();
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${rawText}`);
+                }
+                try {
+                    return JSON.parse(rawText);
+                } catch (parseErr) {
+                    throw new Error(`Respons bukan JSON valid: ${rawText.slice(0, 200)}`);
+                }
+            })
+            .then(data => {
+                const waktuAksi = dapatkanTimestampWITA();
+                const labelAksi = (aksi === 'reset') ? 'Reset' : 'Cek';
+                const statusRespon = data.status ? String(data.status).toLowerCase() : "";
+                let htmlKonten = '';
+
+                if (statusRespon === "error") {
+                    htmlKonten = `<span class='error-text'>❌ Error dari Google Script:</span> ${data.message || 'Terjadi kesalahan'}`;
+                } else {
+                    const totalViews = data.views ?? data.visits ?? 0;
+
+                    if (statusRespon.includes("reset")) {
+                        htmlKonten = `<span class='success'>🔄 Berhasil di-reset!</span>\nJumlah View Saat Ini: <strong style='color:#e74c3c; font-size: 1.1rem;'>${totalViews}</strong>`;
+                    } else if (statusRespon.includes("check") || data.views !== undefined || data.visits !== undefined) {
+                        htmlKonten = `👁️ <span style='color:#3498db; font-weight:bold;'>Hasil Cek:</span>\nJumlah View Saat Ini: <strong style='font-size: 1.1rem;'>${totalViews}</strong>`;
+                    } else {
+                        htmlKonten = `Data: ${JSON.stringify(data)}`;
+                    }
+                }
+
+                htmlKonten += `\n<span style='color: #7f8c8d; font-size: 0.8rem;'>Waktu ${labelAksi}: ${waktuAksi}</span>`;
+
+                resultDiv.innerHTML = htmlKonten;
+                localStorage.setItem(`history-${kegiatan}`, htmlKonten);
+            })
+            .catch(error => {
+                const waktuAksi = dapatkanTimestampWITA();
+                resultDiv.innerHTML = `<span class='error-text'>❌ Gagal memuat data counter.</span>\nDetail: ${error.message || error}\n<span style='color: #7f8c8d; font-size: 0.8rem;'>Waktu: ${waktuAksi}</span>`;
+            });
+    }
+
+    function dapatkanTimestampWITA() {
+        const opsi = {
+            timeZone: 'Asia/Makassar',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+        };
+        const formatter = new Intl.DateTimeFormat('id-ID', opsi);
+        const [{ value: tgl }, , { value: bln }, , { value: thn }, , { value: jam }, , { value: mnt }, , { value: det }] = formatter.formatToParts(new Date());
+        return `${tgl}-${bln}-${thn} pukul ${jam}:${mnt}:${det} WITA`;
+    }
+</script>
+
+</body>
+</html>
